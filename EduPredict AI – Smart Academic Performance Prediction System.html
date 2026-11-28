@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduPredict AI – Smart Academic Performance Prediction System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12263f;--mut:#5b6e86;--blue:#2563eb;--navy:#0f2a52;--soft:#eef4ff;--line:#dbe5f3;--g:#15803d;--a:#b45309;--r:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{margin:0;line-height:1.2}h1{font-size:26px;font-weight:800}h2{font-size:18px;font-weight:700;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.btn:hover{background:#1d4ed8}.btn.o{background:#fff;color:var(--blue);border:1px solid var(--blue)}.btn.d{background:#fff;color:var(--r);border:1px solid #f1b8b8}.btn.s{padding:5px 10px;font-size:13px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input,select{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff;width:100%}
+label{font-weight:600;font-size:13px;display:block;margin-bottom:4px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(180deg,var(--soft),#fff)}
+.lbox{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px}
+.lbox h1{margin:10px 0 4px}.lbox p{color:var(--mut);margin:0 0 20px}.err{color:var(--r);min-height:20px;font-size:13px;margin:6px 0}
+.logo{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800}
+#app{display:none}
+aside{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);color:#cfe0ff;padding:20px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto;z-index:5}
+aside .brand{color:#fff;font-weight:800;font-size:18px;padding:4px 10px 16px;display:flex;gap:10px;align-items:center}
+aside a{color:#cfe0ff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;cursor:pointer}
+aside a:hover{background:#1b3a6b}aside a.on{background:var(--blue);color:#fff}
+main{margin-left:250px;padding:28px 32px;max-width:1200px}
+.top{display:none;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.sub{color:var(--mut);margin:4px 0 22px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:20px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;margin-bottom:18px}
+.grid .card{margin:0;border-top:3px solid var(--blue)}
+.grid .k{color:var(--mut);font-size:13px;font-weight:600}.grid .v{font-size:30px;font-weight:800;margin-top:2px}.grid .n{font-size:12px;color:var(--mut)}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:var(--soft);font-weight:700;color:var(--navy)}
+.b{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;display:inline-block}
+.b.g{background:#dcfce7;color:var(--g)}.b.a{background:#fef3c7;color:var(--a)}.b.r{background:#fee2e2;color:var(--r)}.b.n{background:var(--soft);color:var(--mut)}
+.br{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:13px}
+.tr{background:var(--soft);border-radius:6px;height:14px;overflow:hidden}.tr i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.tr i.g{background:#22a05a}.tr i.a{background:#e0991f}.tr i.r{background:#dc4444}.tr i.c{background:#9db8e8}
+.f{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.chk{display:flex;flex-wrap:wrap;gap:10px}.chk label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0;cursor:pointer;font-weight:500;font-size:14px;width:auto}.chk input{width:auto}
+.mk input{min-width:70px;padding:7px 8px}
+.empty{text-align:center;padding:36px 10px;color:var(--mut)}.empty h3{color:var(--ink);margin-bottom:6px}
+.big{font-size:44px;font-weight:800;color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.row>*{width:auto}
+ul.t{margin:0;padding-left:18px}ul.t li{margin:6px 0}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:20}
+@media(max-width:860px){aside{transform:translateX(-100%);transition:transform .2s}aside.open{transform:none}main{margin-left:0;padding:20px 16px}.top{display:flex}}
+@media print{aside,.top,.noprint,#toast{display:none!important}main{margin:0;padding:0}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<section id="login">
+  <form class="lbox" onsubmit="login(event)">
+    <span class="logo">EP</span>
+    <h1>EduPredict AI</h1>
+    <p>Teacher login for Class 12 performance prediction.</p>
+    <label for="lu">Username</label><input id="lu" autocomplete="username" required>
+    <div style="height:12px"></div>
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn" style="width:100%">Log in</button>
+  </form>
+</section>
+<div id="app">
+  <div class="top"><button class="btn o s" onclick="$('aside').classList.toggle('open')" aria-label="Open menu">Menu</button><b>EduPredict AI</b></div>
+  <aside id="side"></aside>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SUBJ=['Mathematics','Physics','Chemistry','English','Biology'];
+const FL=[['prev','Previous exam'],['t1','Internal test 1'],['t2','Internal test 2'],['asg','Assignment'],['proj','Project'],['prelim','Preliminary exam']];
+const W={prev:.15,t1:.10,t2:.15,asg:.10,proj:.10,prelim:.40};
+const PAGES=[['dashboard','Dashboard'],['add','Add Student'],['list','Student List'],['marks','Enter Academic Marks'],['predict','AI Prediction'],['analysis','Performance Analysis'],['reports','Reports']];
+let S=[],authed=false,editId=null,selId=null,DL=null,q='';
+try{S=JSON.parse(localStorage.getItem('edu_students')||'[]')}catch(e){S=[]}
+const save=()=>{try{localStorage.setItem('edu_students',JSON.stringify(S))}catch(e){toast('Could not save in this browser.')}};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+const has=v=>v!==''&&v!=null&&!isNaN(v);
+const r1=x=>Math.round(x*10)/10;
+const cat=p=>p>=75?'Good':p>=50?'Average':'At Risk';
+const cc=c=>c==='Good'?'g':c==='Average'?'a':'r';
+const badge=c=>c?`<span class="b ${cc(c)}">${c}</span>`:'<span class="b n">No marks yet</span>';
+/* Prediction model: weighted blend of the six score types, with a trend adjustment from Test 1 to Test 2 */
+function ps(m){if(!m)return null;let t=0,w=0;for(const[k]of FL)if(has(m[k])){t+=m[k]*W[k];w+=W[k]}if(!w)return null;let p=t/w;if(has(m.t1)&&has(m.t2))p+=Math.max(-3,Math.min(3,(m.t2-m.t1)*.1));return r1(Math.max(0,Math.min(100,p)))}
+function pred(s){const r={};let t=0,n=0;for(const sb of s.subjects){const v=ps(s.marks[sb]);if(v!==null){r[sb]=v;t+=v;n++}}return{subj:r,overall:n?r1(t/n):null,cat:n?cat(t/n):null}}
+function tips(s,pr){const o=[];for(const sb in pr.subj){const m=s.marks[sb],v=pr.subj[sb];
+ if(v<50)o.push(`${sb}: predicted ${v}. Plan extra support sessions and revise the basics first.`);else if(v<75)o.push(`${sb}: predicted ${v}. Practise past board papers to move into the Good range.`);
+ if(has(m.t1)&&has(m.t2)&&m.t2<m.t1-5)o.push(`${sb}: Test 2 fell from Test 1. Revisit the most recent chapters.`);
+ if(has(m.asg)&&m.asg<50)o.push(`${sb}: assignment marks are low. Check for missing or rushed submissions.`);
+ if(has(m.proj)&&m.proj<50)o.push(`${sb}: project marks are low. Offer guidance on the practical or project work.`);
+ if(has(m.prelim)&&m.prelim<50)o.push(`${sb}: preliminary score is weak. Run timed practice papers before boards.`)}
+ if(!o.length)o.push('Strong and steady. Keep attempting previous years’ board papers to stay sharp.');return o}
+const bar=(l,v,c='')=>`<div class="br"><span>${esc(l)}</span><div class="tr"><i class="${c}" style="width:${v||0}%"></i></div><b>${v==null?'–':v}</b></div>`;
+function subAvg(){return SUBJ.map(sb=>{const v=S.filter(s=>s.subjects.includes(sb)).map(s=>ps(s.marks[sb])).filter(x=>x!==null);return{sb,n:v.length,avg:v.length?r1(v.reduce((a,b)=>a+b,0)/v.length):null}})}
+function counts(){const c={Good:0,Average:0,'At Risk':0};S.forEach(s=>{const p=pred(s);if(p.cat)c[p.cat]++});return c}
+const empty=(t,m,btn)=>`<div class="empty"><h3>${t}</h3><p>${m}</p>${btn||''}</div>`;
+const go=h=>`<a class="btn" href="#${h}" onclick="editId=null">${h==='add'?'Add a student':'Enter marks'}</a>`;
+function sel(){if(!S.find(s=>s.id===selId))selId=S[0]&&S[0].id;return `<select aria-label="Student" onchange="selId=this.value;route()" style="max-width:340px">${S.map(s=>`<option value="${s.id}" ${s.id===selId?'selected':''}>${esc(s.roll)} – ${esc(s.name)}</option>`).join('')}</select>`}
+const cur=()=>S.find(s=>s.id===selId);
+const R={};
+R.dashboard=()=>{const P=S.map(s=>({s,p:pred(s)})),c=counts(),ov=P.filter(x=>x.p.overall!==null),avg=ov.length?r1(ov.reduce((a,x)=>a+x.p.overall,0)/ov.length):null;
+ const card=(k,v,n)=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="n">${n||''}</div></div>`;
+ let h=`<h1>Dashboard</h1><p class="sub">A snapshot of your Class 12 students and their predicted board performance.</p><div class="grid">${card('Registered students',S.length)}${card('Total subjects',SUBJ.length,'Maths, Physics, Chemistry, English, Biology')}${card('Good students',c.Good,'Predicted 75 and above')}${card('Average students',c.Average,'Predicted 50 to 74')}${card('At Risk students',c['At Risk'],'Predicted below 50')}${card('Overall class performance',avg==null?'–':avg+'%','Average predicted marks')}</div>`;
+ if(!S.length)return h+`<div class="card">${empty('No students yet','Add your first student to start tracking marks and predictions.',go('add'))}</div>`;
+ const t=S.length||1;
+ h+=`<div class="two"><div class="card"><h2>Subject-wise average (predicted)</h2>${subAvg().map(x=>bar(x.sb,x.avg)).join('')}</div><div class="card"><h2>Performance distribution</h2>${bar('Good',r1(c.Good/t*100),'g')}${bar('Average',r1(c.Average/t*100),'a')}${bar('At Risk',r1(c['At Risk']/t*100),'r')}<p class="n" style="color:var(--mut);font-size:12px">Bars show the percentage of all registered students.</p></div></div>`;
+ h+=`<div class="card"><h2>Recent student records</h2><div class="tw"><table><tr><th>Roll no.</th><th>Name</th><th>Section</th><th>Predicted</th><th>Category</th></tr>${P.slice(-5).reverse().map(x=>`<tr><td>${esc(x.s.roll)}</td><td>${esc(x.s.name)}</td><td>${esc(x.s.sec||'–')}</td><td>${x.p.overall==null?'–':x.p.overall}</td><td>${badge(x.p.cat)}</td></tr>`).join('')}</table></div></div>`;return h};
+R.add=()=>{const e=S.find(s=>s.id===editId)||{name:'',roll:'',sec:'',subjects:[]};
+ return `<h1>${editId?'Edit Student':'Add Student'}</h1><p class="sub">Choose only the subjects this student takes. Leave the others unticked.</p><form class="card" onsubmit="saveStu(event)"><div class="f"><div><label for="sn">Student name</label><input id="sn" value="${esc(e.name)}" required></div><div><label for="sr">Roll number</label><input id="sr" value="${esc(e.roll)}" required></div><div><label for="ss">Section (optional)</label><input id="ss" value="${esc(e.sec)}" placeholder="e.g. 12-A"></div></div><h2 style="margin-top:20px">Subjects</h2><div class="chk">${SUBJ.map(x=>`<label><input type="checkbox" name="sb" value="${x}" ${e.subjects.includes(x)?'checked':''}>${x}</label>`).join('')}</div><div class="err" id="ferr" role="alert"></div><div class="row"><button class="btn">${editId?'Save changes':'Add student'}</button>${editId?'<a class="btn o" href="#list" onclick="editId=null">Cancel</a>':''}</div></form>`};
+function saveStu(ev){ev.preventDefault();const name=$('#sn').value.trim(),roll=$('#sr').value.trim(),sec=$('#ss').value.trim(),subs=[...document.querySelectorAll('[name=sb]:checked')].map(x=>x.value),er=$('#ferr');
+ if(!name||!roll){er.textContent='Name and roll number are required.';return}
+ if(!subs.length){er.textContent='Select at least one subject.';return}
+ if(S.some(s=>s.roll.toLowerCase()===roll.toLowerCase()&&s.id!==editId)){er.textContent='That roll number is already registered.';return}
+ if(editId){const s=S.find(x=>x.id===editId);s.name=name;s.roll=roll;s.sec=sec;s.subjects=subs;Object.keys(s.marks).forEach(k=>{if(!subs.includes(k))delete s.marks[k]});toast('Student updated.')}
+ else{const id='s'+Date.now();S.push({id,name,roll,sec,subjects:subs,marks:{}});selId=id;toast('Student added.')}
+ save();editId=null;location.hash='list'}
+R.list=()=>{if(!S.length)return `<h1>Student List</h1><p class="sub"> </p><div class="card">${empty('No students yet','Registered students will appear here.',go('add'))}</div>`;
+ return `<h1>Student List</h1><p class="sub">Search by name or roll number, then edit, add marks or remove a record.</p><div class="card"><input id="qs" placeholder="Search students" value="${esc(q)}" oninput="q=this.value;$('#lb').innerHTML=rows()" style="max-width:340px;margin-bottom:14px"><div class="tw"><table><tr><th>Roll no.</th><th>Name</th><th>Section</th><th>Subjects</th><th>Category</th><th>Actions</th></tr><tbody id="lb">${rows()}</tbody></table></div></div>`};
+function rows(){const k=q.trim().toLowerCase(),L=S.filter(s=>!k||s.name.toLowerCase().includes(k)||s.roll.toLowerCase().includes(k));
+ return L.length?L.map(s=>`<tr><td>${esc(s.roll)}</td><td>${esc(s.name)}</td><td>${esc(s.sec||'–')}</td><td>${s.subjects.length}</td><td>${badge(pred(s).cat)}</td><td><button class="btn o s" onclick="editId='${s.id}';location.hash='add'">Edit</button> <button class="btn o s" onclick="selId='${s.id}';location.hash='marks'">Marks</button> <button class="btn d s" onclick="del('${s.id}')">Delete</button></td></tr>`).join(''):'<tr><td colspan="6">No student matches that search.</td></tr>'}
+function del(id){const s=S.find(x=>x.id===id);if(s&&confirm(`Delete ${s.name} and all their marks?`)){S=S.filter(x=>x.id!==id);save();toast('Student deleted.');route()}}
+R.marks=()=>{if(!S.length)return `<h1>Enter Academic Marks</h1><p class="sub"> </p><div class="card">${empty('Add a student first','Marks are entered per student and subject.',go('add'))}</div>`;
+ const s=cur();return `<h1>Enter Academic Marks</h1><p class="sub">Enter marks out of 100. Empty boxes are ignored by the prediction.</p><div class="row">${sel()}</div><form class="card" onsubmit="saveMarks(event)"><div class="tw mk"><table><tr><th>Subject</th>${FL.map(f=>`<th>${f[1]}</th>`).join('')}</tr>${s.subjects.map((sb,i)=>`<tr><td><b>${sb}</b></td>${FL.map(f=>`<td><input type="number" min="0" max="100" step="0.5" id="m_${i}_${f[0]}" value="${has((s.marks[sb]||{})[f[0]])?s.marks[sb][f[0]]:''}" aria-label="${sb} ${f[1]}"></td>`).join('')}</tr>`).join('')}</table></div><div class="err" id="ferr" role="alert"></div><button class="btn">Save marks</button></form>`};
+function saveMarks(ev){ev.preventDefault();const s=cur(),m={};
+ for(let i=0;i<s.subjects.length;i++){const o={};for(const[k]of FL){const el=$('#m_'+i+'_'+k),v=el.value.trim();if(v===''){o[k]='';continue}const n=Number(v);if(isNaN(n)||n<0||n>100){$('#ferr').textContent=`${s.subjects[i]}: every mark must be between 0 and 100.`;el.focus();return}o[k]=n}m[s.subjects[i]]=o}
+ s.marks=m;save();toast('Marks saved.');location.hash='predict'}
+R.predict=()=>{if(!S.length)return `<h1>AI Prediction</h1><p class="sub"> </p><div class="card">${empty('No data to predict from','Add students and enter their marks first.',go('add'))}</div>`;
+ const s=cur(),p=pred(s);let h=`<h1>AI Prediction</h1><p class="sub">Expected board marks and support category for each student.</p><div class="row">${sel()}</div>`;
+ if(p.overall==null)h+=`<div class="card">${empty('No marks entered for '+esc(s.name),'Enter marks to see a prediction.',go('marks'))}</div>`;
+ else h+=`<div class="two"><div class="card"><div style="color:var(--mut);font-weight:600">${esc(s.name)} – predicted board marks</div><div class="big">${p.overall}%</div>${badge(p.cat)}<h2 style="margin-top:18px">By subject</h2>${Object.keys(p.subj).map(k=>bar(k,p.subj[k],cc(cat(p.subj[k])))).join('')}</div><div class="card"><h2>Improvement suggestions</h2><ul class="t">${tips(s,p).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>`;
+ return h+`<div class="card"><h2>All students</h2><div class="tw"><table><tr><th>Roll no.</th><th>Name</th><th>Predicted</th><th>Category</th></tr>${S.map(x=>{const q=pred(x);return `<tr><td>${esc(x.roll)}</td><td>${esc(x.name)}</td><td>${q.overall==null?'–':q.overall}</td><td>${badge(q.cat)}</td></tr>`}).join('')}</table></div></div>`};
+R.analysis=()=>{if(!S.length)return `<h1>Performance Analysis</h1><p class="sub"> </p><div class="card">${empty('Nothing to analyse yet','Charts appear once students and marks are added.',go('add'))}</div>`;
+ const c=counts(),t=S.length,sa=subAvg(),s=cur(),p=pred(s);
+ return `<h1>Performance Analysis</h1><p class="sub">Subject, class and individual views based on predicted marks.</p><div class="two"><div class="card"><h2>Subject-wise class average</h2>${sa.map(x=>bar(x.sb+(x.n?'':''),x.avg)).join('')}<p style="color:var(--mut);font-size:12px">Based on ${sa.map(x=>x.n+' in '+x.sb).join(', ')}.</p></div><div class="card"><h2>Good, Average and At Risk</h2>${bar('Good',c.Good,'g').replace('width:'+c.Good+'%','width:'+r1(c.Good/t*100)+'%')}${bar('Average',c.Average,'a').replace('width:'+c.Average+'%','width:'+r1(c.Average/t*100)+'%')}${bar('At Risk',c['At Risk'],'r').replace('width:'+c['At Risk']+'%','width:'+r1(c['At Risk']/t*100)+'%')}<p style="color:var(--mut);font-size:12px">Bar length is the share of students. The number is the student count.</p></div></div>
+ <div class="card"><h2>Individual student vs class</h2><div class="row">${sel()}</div>${p.overall==null?'<p style="color:var(--mut)">No marks entered for this student yet.</p>':Object.keys(p.subj).map(k=>{const a=sa.find(x=>x.sb===k).avg;return bar(k+' (student)',p.subj[k],cc(cat(p.subj[k])))+bar(k+' (class)',a,'c')}).join('')}</div>
+ <div class="card"><h2>Class comparison</h2><div class="tw"><table><tr><th>Student</th>${SUBJ.map(x=>`<th>${x}</th>`).join('')}<th>Overall</th></tr>${S.map(x=>{const q=pred(x);return `<tr><td>${esc(x.name)}</td>${SUBJ.map(y=>`<td>${q.subj[y]==null?'–':q.subj[y]}</td>`).join('')}<td><b>${q.overall==null?'–':q.overall}</b></td></tr>`}).join('')}</table></div></div>`};
+R.reports=()=>{if(!S.length)return `<h1>Reports</h1><p class="sub"> </p><div class="card">${empty('No reports yet','Reports are generated from student marks and predictions.',go('add'))}</div>`;
+ const s=cur(),p=pred(s),c=counts();
+ return `<h1>Reports</h1><p class="sub">Generate a student report, print it, or export all academic data.</p><div class="card noprint"><h2>Export</h2><div class="row"><button class="btn" onclick="exp('csv')">Download CSV</button><button class="btn o" onclick="exp('json')">Download JSON</button><button class="btn o" onclick="window.print()">Print or save as PDF</button></div><p id="dln" style="color:var(--mut);font-size:13px;margin:0"></p></div>
+ <div class="card"><h2>Prediction summary</h2><p style="margin-top:0">${S.length} students: <span class="b g">${c.Good} Good</span> <span class="b a">${c.Average} Average</span> <span class="b r">${c['At Risk']} At Risk</span></p></div>
+ <div class="card"><h2>Student performance report</h2><div class="row noprint">${sel()}</div><h3>${esc(s.name)}</h3><p style="color:var(--mut)">Roll no. ${esc(s.roll)}${s.sec?' · Section '+esc(s.sec):''}</p>
+ <div class="tw"><table><tr><th>Subject</th>${FL.map(f=>`<th>${f[1]}</th>`).join('')}<th>Predicted</th></tr>${s.subjects.map(sb=>{const m=s.marks[sb]||{};return `<tr><td><b>${sb}</b></td>${FL.map(f=>`<td>${has(m[f[0]])?m[f[0]]:'–'}</td>`).join('')}<td><b>${p.subj[sb]==null?'–':p.subj[sb]}</b></td></tr>`}).join('')}</table></div>
+ <p><b>Predicted board marks:</b> ${p.overall==null?'–':p.overall+'%'} ${badge(p.cat)}</p>${p.overall==null?'':'<h2>Suggestions</h2><ul class="t">'+tips(s,p).map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>'}</div>`};
+function table(){const h=['Roll no','Name','Section','Subject',...FL.map(f=>f[1]),'Predicted subject marks','Overall predicted','Category'],o=[h];
+ S.forEach(s=>{const p=pred(s);s.subjects.forEach(sb=>{const m=s.marks[sb]||{};o.push([s.roll,s.name,s.sec||'',sb,...FL.map(f=>has(m[f[0]])?m[f[0]]:''),p.subj[sb]==null?'':p.subj[sb],p.overall==null?'':p.overall,p.cat||''])})});return o}
+async function exp(t){if(!DL){$('#dln').textContent='Downloads are not available in this view. Use Print or save as PDF instead.';return}
+ let d,n;if(t==='csv'){d=table().map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');n='edupredict-report.csv'}
+ else{d=JSON.stringify(S.map(s=>({...s,prediction:pred(s)})),null,2);n='edupredict-data.json'}
+ try{await DL.save({filename:n,data:d});toast('Download ready.')}catch(e){toast('Download was cancelled.')}}
+function route(){if(!authed)return;let h=location.hash.slice(1)||'dashboard';if(!R[h])h='dashboard';
+ $('#side').innerHTML=`<div class="brand"><span class="logo" style="width:34px;height:34px;background:var(--blue)">EP</span>EduPredict AI</div>`+PAGES.map(p=>`<a href="#${p[0]}" class="${p[0]===h?'on':''}" onclick="${p[0]==='add'?'editId=null;':''}$('aside').classList.remove('open')">${p[1]}</a>`).join('')+`<a onclick="logout()" role="button" tabindex="0" style="margin-top:auto">Logout</a>`;
+ $('#view').innerHTML=R[h]();window.scrollTo(0,0)}
+function start(){authed=true;$('#login').style.display='none';$('#app').style.display='block';route()}
+function login(e){e.preventDefault();if($('#lu').value.trim().toLowerCase()==='nanda ujagare'&&$('#lp').value==='nanda@123'){try{sessionStorage.setItem('edu_in','1')}catch(x){}$('#lerr').textContent='';start()}else $('#lerr').textContent='Incorrect username or password.'}
+function logout(){authed=false;try{sessionStorage.removeItem('edu_in')}catch(x){}$('#app').style.display='none';$('#login').style.display='grid';$('#lp').value='';history.replaceState(null,'',location.pathname)}
+addEventListener('hashchange',route);
+try{if(sessionStorage.getItem('edu_in')==='1')start()}catch(x){}
+try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(x){}
+</script>
+</body>
+</html>
